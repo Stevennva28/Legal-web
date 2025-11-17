@@ -1,0 +1,275 @@
+backend:
+  name: git-gateway
+  branch: main
+
+media_folder: "public/images/uploads"
+public_folder: "/images/uploads"
+
+locale: "vi"
+
+# Editorial workflow (Draft → In Review → Ready → Published)
+publish_mode: editorial_workflow
+
+# Slug configuration
+slug:
+  encoding: "ascii"
+  clean_accents: true
+  sanitize_replacement: "-"
+
+collections:
+  - name: "blog"
+    label: "Bài viết"
+    label_singular: "Bài viết"
+    folder: "content/blog"
+    create: true
+    slug: "{{slug}}"
+    preview_path: "blog/{{slug}}"
+    editor:
+      preview: true
+    fields:
+      # Basic fields
+      - label: "Tiêu đề"
+        name: "title"
+        widget: "string"
+        required: true
+        hint: "Tiêu đề bài viết (50-60 ký tự là tốt nhất)"
+
+      - label: "Đường dẫn (slug)"
+        name: "slug"
+        widget: "string"
+        required: true
+        hint: "URL của bài viết, tự động từ tiêu đề, không dấu. VD: bai-viet-mau"
+
+      - label: "Mô tả ngắn"
+        name: "excerpt"
+        widget: "text"
+        required: true
+        hint: "120-160 ký tự, hiển thị trong preview card và search results"
+
+      # Date and time
+      - label: "Ngày đăng"
+        name: "date"
+        widget: "datetime"
+        format: "YYYY-MM-DD"
+        date_format: "DD/MM/YYYY"
+        time_format: false
+        default: ""
+        required: true
+
+      - label: "Ngày cập nhật"
+        name: "updated"
+        widget: "datetime"
+        required: false
+        format: "YYYY-MM-DD"
+        hint: "Tự động cập nhật khi chỉnh sửa"
+
+      # Taxonomy
+      - label: "Danh mục"
+        name: "category"
+        widget: "select"
+        required: true
+        options:
+          - label: "Nghề nghiệp luật sư"
+            value: "career"
+          - label: "Kỹ năng"
+            value: "skills"
+          - label: "Học luật"
+            value: "education"
+          - label: "Kinh nghiệm thực tiễn"
+            value: "experience"
+          - label: "Góc nhìn & phân tích"
+            value: "insights"
+
+      - label: "Tags"
+        name: "tags"
+        widget: "list"
+        required: false
+        hint: "Nhấn Enter sau mỗi tag. VD: kỹ năng, luật sư"
+
+      # Media
+      - label: "Ảnh đại diện"
+        name: "featuredImage"
+        widget: "image"
+        required: true
+        hint: "Kích thước khuyến nghị: 1200x630px, dung lượng < 500KB"
+        media_library:
+          config:
+            max_file_size: 2048000
+
+      - label: "Alt text ảnh"
+        name: "featuredImageAlt"
+        widget: "string"
+        required: false
+        hint: "Mô tả ảnh cho SEO và accessibility. VD: Luật sư đang làm việc"
+
+      # Content
+      - label: "Nội dung"
+        name: "body"
+        widget: "markdown"
+        required: true
+        hint: "Nội dung chính của bài viết (Markdown supported)"
+        buttons:
+          - bold
+          - italic
+          - code
+          - link
+          - heading-two
+          - heading-three
+          - quote
+          - bulleted-list
+          - numbered-list
+
+      # Status
+      - label: "Trạng thái"
+        name: "status"
+        widget: "select"
+        default: "draft"
+        options:
+          - label: "Nháp"
+            value: "draft"
+          - label: "Đã xuất bản"
+            value: "published"
+
+      - label: "Nổi bật"
+        name: "featured"
+        widget: "boolean"
+        default: false
+        required: false
+        hint: "Hiển thị ở mục Featured Posts trên trang chủ"
+
+      # SEO
+      - label: "SEO (Tùy chọn)"
+        name: "seo"
+        widget: "object"
+        collapsed: true
+        required: false
+        fields:
+          - label: "Meta Title"
+            name: "metaTitle"
+            widget: "string"
+            required: false
+            hint: "Nếu để trống sẽ dùng tiêu đề bài viết. Tối đa 60 ký tự"
+
+          - label: "Meta Description"
+            name: "metaDescription"
+            widget: "text"
+            required: false
+            hint: "Nếu để trống sẽ dùng excerpt. 120-160 ký tự"
+
+          - label: "Keywords"
+            name: "keywords"
+            widget: "list"
+            required: false
+            hint: "Từ khóa SEO"
+
+          - label: "Canonical URL"
+            name: "canonical"
+            widget: "string"
+            required: false
+            hint: "URL chính thức của bài viết (nếu syndicate)"
+
+      # Author
+      - label: "Tác giả"
+        name: "author"
+        widget: "object"
+        collapsed: false
+        fields:
+          - label: "Tên"
+            name: "name"
+            widget: "string"
+            default: "Admin"
+            required: true
+
+          - label: "Email"
+            name: "email"
+            widget: "string"
+            required: false
+
+          - label: "Avatar"
+            name: "avatar"
+            widget: "image"
+            required: false
+
+          - label: "Bio"
+            name: "bio"
+            widget: "text"
+            required: false
+
+      # Advanced
+      - label: "Nâng cao (Tùy chọn)"
+        name: "advanced"
+        widget: "object"
+        collapsed: true
+        required: false
+        fields:
+          - label: "Cho phép comment"
+            name: "comments"
+            widget: "boolean"
+            default: true
+
+          - label: "Hiển thị TOC (Mục lục)"
+            name: "showTOC"
+            widget: "boolean"
+            default: true
+
+          - label: "Hiển thị Share Buttons"
+            name: "showShare"
+            widget: "boolean"
+            default: true
+
+          - label: "Hiển thị Related Posts"
+            name: "showRelated"
+            widget: "boolean"
+            default: true
+
+  # Static pages
+  - name: "pages"
+    label: "Trang tĩnh"
+    files:
+      - label: "Về chúng tôi"
+        name: "about"
+        file: "content/pages/about.md"
+        fields:
+          - { label: "Tiêu đề", name: "title", widget: "string" }
+          - { label: "Nội dung", name: "body", widget: "markdown" }
+
+      - label: "Chính sách bảo mật"
+        name: "privacy"
+        file: "content/pages/privacy.md"
+        fields:
+          - { label: "Tiêu đề", name: "title", widget: "string" }
+          - { label: "Nội dung", name: "body", widget: "markdown" }
+
+  # Site settings
+  - name: "settings"
+    label: "Cấu hình"
+    files:
+      - label: "Cấu hình chung"
+        name: "general"
+        file: "content/settings/general.json"
+        fields:
+          - { label: "Tên website", name: "siteName", widget: "string", default: "LegalHub" }
+          - { label: "Tagline", name: "tagline", widget: "string" }
+          - { label: "Mô tả", name: "siteDescription", widget: "text" }
+          - { label: "URL", name: "siteUrl", widget: "string" }
+          - { label: "Email liên hệ", name: "email", widget: "string" }
+          - { label: "Phone", name: "phone", widget: "string", required: false }
+
+          - label: "Social Media"
+            name: "social"
+            widget: "object"
+            fields:
+              - { label: "Facebook", name: "facebook", widget: "string", required: false }
+              - { label: "LinkedIn", name: "linkedin", widget: "string", required: false }
+              - { label: "Twitter", name: "twitter", widget: "string", required: false }
+
+          - label: "Newsletter"
+            name: "newsletter"
+            widget: "object"
+            fields:
+              - { label: "Enabled", name: "enabled", widget: "boolean", default: true }
+              - label: "Provider"
+                name: "provider"
+                widget: "select"
+                options: ["mailchimp", "sendgrid", "resend"]
+              - { label: "API Key", name: "apiKey", widget: "string", required: false }
